@@ -1,5 +1,7 @@
 # Your Company
 
+**Live site:** https://a-yamak.github.io/hhrd-project-1/
+
 ## What is this?
 
 A small three-page website for a software company. The landing page markets our services and projects, the store is a working shop built on the public [Fake Store API](https://fakestoreapi.com), and the legal page holds our Privacy Policy and Terms and Conditions. It is written in plain HTML, CSS and JavaScript, with no framework and no build step.
