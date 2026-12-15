@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home | Your Company</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/landing.js" defer></script>
+</head>
+<body>
+<div class="scroll-progress" aria-hidden="true"></div>
+<!-- Decoration only: soft glows drifting slowly behind the page at three depths -->
+<div class="backdrop" aria-hidden="true">
+  <div class="backdrop-layer depth-far">
+    <span class="orb orb-1"></span><span class="orb orb-2"></span><span class="orb orb-3"></span>
+  </div>
+  <div class="backdrop-layer depth-mid">
+    <span class="orb orb-4"></span><span class="orb orb-5"></span>
+  </div>
+  <div class="backdrop-layer depth-near">
+    <span class="orb orb-6"></span><span class="orb orb-7"></span>
+  </div>
+</div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="index.html">Your Company</a>
+    <nav class="main-nav" id="main-nav" aria-label="Main">
+      <a href="#services"><span class="text-en">Services</span><span class="text-ar">الخدمات</span></a>
+      <a href="#projects"><span class="text-en">Projects</span><span class="text-ar">المشاريع</span></a>
+      <a href="#contact"><span class="text-en">Contact</span><span class="text-ar">تواصل معنا</span></a>
+      <a href="store.html"><span class="text-en">Store</span><span class="text-ar">المتجر</span></a>
+    </nav>
+    <div class="header-actions">
+      <button type="button" id="theme-toggle" class="icon-button" aria-label="Dark mode" aria-pressed="false">
+        <span class="icon-moon" aria-hidden="true">🌙</span><span class="icon-sun" aria-hidden="true">☀️</span>
+      </button>
+      <button type="button" id="language-toggle" class="button">
+        <span class="text-en" lang="ar">العربية</span><span class="text-ar" lang="en">English</span>
+      </button>
+      <button type="button" id="menu-toggle" class="icon-button menu-toggle" aria-expanded="false" aria-controls="main-nav">
+        <span class="visually-hidden"><span class="text-en">Menu</span><span class="text-ar">القائمة</span></span>
+        <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Hero: the first thing a visitor sees -->
+  <section id="hero" class="hero reveal" aria-labelledby="hero-title">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <p class="hero-eyebrow">
+          <span class="hero-eyebrow-dot" aria-hidden="true"></span>
+          <span class="text-en">Now booking projects for 2027</span>
+          <span class="text-ar">نستقبل الآن مشاريع عام 2027</span>
+        </p>
+        <h1 id="hero-title" class="hero-title">
+          <span class="text-en">We build software <span class="hero-highlight">people love to use</span></span>
+          <span class="text-ar">نبني برمجيات <span class="hero-highlight">يحب الناس استخدامها</span></span>
+        </h1>
+        <p class="hero-lead">
+          <span class="text-en">Your Company is a small team of developers and designers. We plan, design and build websites, mobile apps and cloud systems for growing businesses.</span>
+          <span class="text-ar">Your Company فريق صغير من المطوّرين والمصمّمين. نخطّط ونصمّم ونبني المواقع وتطبيقات الجوال والأنظمة السحابية للشركات التي تنمو.</span>
+        </p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="store.html">
+            <span class="text-en">Visit the store</span><span class="text-ar">زر المتجر</span>
+            <span class="icon-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="button" href="#services">
+            <span class="text-en">Our services</span><span class="text-ar">خدماتنا</span>
+          </a>
+        </div>
+        <ul class="hero-stats">
+          <li>
+            <strong>120+</strong>
+            <span class="text-en">projects shipped</span><span class="text-ar">مشروع منجَز</span>
+          </li>
+          <li>
+            <strong>12</strong>
+            <span class="text-en">years of experience</span><span class="text-ar">سنة من الخبرة</span>
+          </li>
+          <li>
+            <strong>98%</strong>
+            <span class="text-en">of clients come back</span><span class="text-ar">من العملاء يعودون إلينا</span>
+          </li>
+        </ul>
+      </div>
+      <div class="hero-media">
+        <!-- The picture is built from layers so each piece can float on its own.
+             The first image describes the whole picture; the others are decoration (alt=""). -->
+        <div class="hero-art">
+          <img class="hero-image" src="images/hero.webp" width="1200" height="800"
+            alt="Illustration of a code editor, a dashboard with a bar chart and a phone app, layered on a navy blue background"
+            data-alt-en="Illustration of a code editor, a dashboard with a bar chart and a phone app, layered on a navy blue background"
+            data-alt-ar="رسم توضيحي لمحرّر أكواد ولوحة تحكّم فيها رسم بياني وتطبيق على الجوال، فوق خلفية زرقاء داكنة">
+          <img class="hero-layer hero-layer-shapes" src="images/hero-shapes.webp" width="1200" height="800" alt="">
+          <img class="hero-layer hero-layer-dashboard" src="images/hero-dashboard.webp" width="1200" height="800" alt="">
+          <img class="hero-layer hero-layer-editor" src="images/hero-editor.webp" width="1200" height="800" alt="">
+          <img class="hero-layer hero-layer-cursor" src="images/hero-cursor.webp" width="1200" height="800" alt="">
+          <img class="hero-layer hero-layer-phone" src="images/hero-phone.webp" width="1200" height="800" alt="">
+        </div>
+        <p class="hero-note">
+          <span class="hero-note-dot" aria-hidden="true"></span>
+          <span class="text-en">New release shipped today</span>
+          <span class="text-ar">نُشر إصدار جديد اليوم</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services: what the company offers -->
+  <section id="services" class="section reveal" aria-labelledby="services-title">
+    <div class="container">
+      <div class="section-heading">
+        <p class="section-eyebrow"><span class="text-en">What we do</span><span class="text-ar">ماذا نقدّم</span></p>
+        <h2 id="services-title" class="section-title">
+          <span class="text-en">Services</span><span class="text-ar">خدماتنا</span>
+        </h2>
+        <p class="section-intro">
+          <span class="text-en">From the first sketch to the app store, one team takes care of the whole journey.</span>
+          <span class="text-ar">من الرسمة الأولى حتى متجر التطبيقات، فريق واحد يتولّى الرحلة كاملة.</span>
+        </p>
+      </div>
+
+      <div class="card-grid services-grid">
+        <article class="card card-interactive service-card">
+          <span class="service-icon" aria-hidden="true">🌐</span>
+          <h3><span class="text-en">Web development</span><span class="text-ar">تطوير المواقع</span></h3>
+          <p>
+            <span class="text-en">Fast, accessible websites and web apps built with modern standards and tested on every screen size.</span>
+            <span class="text-ar">مواقع وتطبيقات ويب سريعة وسهلة الوصول، مبنية بمعايير حديثة ومجرّبة على كل أحجام الشاشات.</span>
+          </p>
+          <a class="service-link" href="#contact">
+            <span class="text-en">Plan your website</span><span class="text-ar">خطّط لموقعك</span>
+            <span class="icon-arrow" aria-hidden="true">→</span>
+          </a>
+        </article>
+
+        <article class="card card-interactive service-card">
+          <span class="service-icon" aria-hidden="true">📱</span>
+          <h3><span class="text-en">Mobile apps</span><span class="text-ar">تطبيقات الجوال</span></h3>
+          <p>
+            <span class="text-en">Native iOS and Android apps with smooth screens, offline support and releases ready for the stores.</span>
+            <span class="text-ar">تطبيقات أصلية لنظامَي iOS و Android بشاشات سلسة، وتعمل دون إنترنت، وجاهزة للنشر على المتاجر.</span>
+          </p>
+          <a class="service-link" href="#contact">
+            <span class="text-en">Plan your app</span><span class="text-ar">خطّط لتطبيقك</span>
+            <span class="icon-arrow" aria-hidden="true">→</span>
+          </a>
+        </article>
+
+        <article class="card card-interactive service-card">
+          <span class="service-icon" aria-hidden="true">☁️</span>
+          <h3><span class="text-en">Cloud &amp; DevOps</span><span class="text-ar">الحوسبة السحابية و DevOps</span></h3>
+          <p>
+            <span class="text-en">Reliable hosting, automatic deployments and monitoring, so your product stays online as it grows.</span>
+            <span class="text-ar">استضافة موثوقة ونشر تلقائي ومراقبة مستمرة، حتى يبقى منتجك متاحًا مهما كبر.</span>
+          </p>
+          <a class="service-link" href="#contact">
+            <span class="text-en">Review your setup</span><span class="text-ar">راجع بنيتك التقنية</span>
+            <span class="icon-arrow" aria-hidden="true">→</span>
+          </a>
+        </article>
+
+        <article class="card card-interactive service-card">
+          <span class="service-icon" aria-hidden="true">🎨</span>
+          <h3><span class="text-en">UI/UX design</span><span class="text-ar">تصميم الواجهات وتجربة المستخدم</span></h3>
+          <p>
+            <span class="text-en">Research, wireframes and clickable prototypes that turn ideas into screens people enjoy using.</span>
+            <span class="text-ar">بحث ومخطّطات أولية ونماذج تفاعلية تحوّل الأفكار إلى شاشات يستمتع الناس باستخدامها.</span>
+          </p>
+          <a class="service-link" href="#contact">
+            <span class="text-en">Start with a prototype</span><span class="text-ar">ابدأ بنموذج أولي</span>
+            <span class="icon-arrow" aria-hidden="true">→</span>
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects: one available (the store), two coming soon -->
+  <section id="projects" class="section reveal" aria-labelledby="projects-title">
+    <div class="container">
+      <div class="section-heading">
+        <p class="section-eyebrow"><span class="text-en">Our work</span><span class="text-ar">أعمالنا</span></p>
+        <h2 id="projects-title" class="section-title">
+          <span class="text-en">Projects</span><span class="text-ar">المشاريع</span>
+        </h2>
+        <p class="section-intro">
+          <span class="text-en">Try our latest project live. Two more are on the way.</span>
+          <span class="text-ar">جرّب أحدث مشاريعنا مباشرة. ومشروعان آخران في الطريق.</span>
+        </p>
+      </div>
+
+      <div class="card-grid projects-grid">
+        <!-- Project 1: the whole card is one link to the store -->
+        <article class="card card-interactive project-card">
+          <!-- A live, shrunk-down copy of the store. "inert" keeps it out of the tab order and
+               lets clicks fall through to the card's link; the 🛒 shows until it has loaded. -->
+          <div class="project-preview has-live-preview" aria-hidden="true" inert>
+            <span class="preview-fallback">🛒</span>
+            <iframe class="preview-frame" src="store.html" title="Store preview" loading="lazy" tabindex="-1" scrolling="no"></iframe>
+          </div>
+          <div class="project-body">
+            <span class="badge badge-live"><span class="text-en">Live</span><span class="text-ar">متاح الآن</span></span>
+            <h3>
+              <a class="project-link" href="store.html"><span class="text-en">E-Store</span><span class="text-ar">المتجر الإلكتروني</span></a>
+            </h3>
+            <p class="project-text">
+              <span class="text-en">An online shop built on a real product API, with search, filters, sorting, pages and a cart.</span>
+              <span class="text-ar">متجر إلكتروني مبني على API حقيقي للمنتجات، فيه بحث وفلاتر وترتيب وصفحات وسلة مشتريات.</span>
+            </p>
+            <span class="project-cta">
+              <span class="text-en">View the store</span><span class="text-ar">اعرض المتجر</span>
+              <span class="icon-arrow" aria-hidden="true">→</span>
+            </span>
+          </div>
+        </article>
+
+        <!-- Projects 2 and 3: not available yet, so no link -->
+        <article id="project-2" class="card project-card is-unavailable" aria-disabled="true" tabindex="0" aria-describedby="project-2-tooltip">
+          <div class="project-preview" aria-hidden="true">🔒</div>
+          <div class="project-body">
+            <span class="badge"><span class="text-en">Coming soon</span><span class="text-ar">قريبًا</span></span>
+            <h3><span class="text-en">Project 2</span><span class="text-ar">المشروع 2</span></h3>
+            <p class="project-text">
+              <span class="text-en">We are building this one right now. Check back soon.</span>
+              <span class="text-ar">نعمل على هذا المشروع الآن. عُد إلينا قريبًا.</span>
+            </p>
+          </div>
+          <span class="tooltip" role="tooltip" id="project-2-tooltip"><span class="text-en">Unavailable</span><span class="text-ar">غير متاح</span></span>
+        </article>
+
+        <article id="project-3" class="card project-card is-unavailable" aria-disabled="true" tabindex="0" aria-describedby="project-3-tooltip">
+          <div class="project-preview" aria-hidden="true">🔒</div>
+          <div class="project-body">
+            <span class="badge"><span class="text-en">Coming soon</span><span class="text-ar">قريبًا</span></span>
+            <h3><span class="text-en">Project 3</span><span class="text-ar">المشروع 3</span></h3>
+            <p class="project-text">
+              <span class="text-en">Planned for later in the year. Stay tuned.</span>
+              <span class="text-ar">مخطّط له في وقت لاحق من العام. تابعنا.</span>
+            </p>
+          </div>
+          <span class="tooltip" role="tooltip" id="project-3-tooltip"><span class="text-en">Unavailable</span><span class="text-ar">غير متاح</span></span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact: simple details, no form (a backend is out of scope) -->
+  <section id="contact" class="section reveal" aria-labelledby="contact-title">
+    <div class="container">
+      <div class="contact-panel">
+        <div class="contact-text">
+          <p class="section-eyebrow"><span class="text-en">Contact</span><span class="text-ar">تواصل معنا</span></p>
+          <h2 id="contact-title" class="section-title">
+            <span class="text-en">Let’s build something together</span><span class="text-ar">لنبنِ شيئًا معًا</span>
+          </h2>
+          <p class="section-intro">
+            <span class="text-en">Tell us about your idea. We reply within one working day.</span>
+            <span class="text-ar">أخبرنا عن فكرتك، وسنردّ عليك خلال يوم عمل واحد.</span>
+          </p>
+          <a class="button button-primary" href="mailto:hello@yourcompany.example">
+            <span class="text-en">Email us</span><span class="text-ar">راسلنا</span>
+            <span class="icon-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+        <address class="contact-details">
+          <dl>
+            <div class="contact-item">
+              <dt><span class="text-en">Email</span><span class="text-ar">البريد الإلكتروني</span></dt>
+              <dd><a href="mailto:hello@yourcompany.example">hello@yourcompany.example</a></dd>
+            </div>
+            <div class="contact-item">
+              <dt><span class="text-en">Office</span><span class="text-ar">المكتب</span></dt>
+              <dd><span class="text-en">Amman, Jordan</span><span class="text-ar">عمّان، الأردن</span></dd>
+            </div>
+            <div class="contact-item">
+              <dt><span class="text-en">Working hours</span><span class="text-ar">ساعات العمل</span></dt>
+              <dd><span class="text-en">Sunday to Thursday, 9:00 to 17:00</span><span class="text-ar">من الأحد إلى الخميس، 9:00 حتى 17:00</span></dd>
+            </div>
+          </dl>
+        </address>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <nav aria-label="Footer">
+    <a href="index.html">Home</a>
+    <a href="store.html">Store</a>
+    <a href="legal.html#privacy">Privacy Policy</a>
+    <a href="legal.html#terms">Terms and Conditions</a>
+  </nav>
+  <p>© 2026 Your Company</p>
+</footer>
+</body>
+</html>

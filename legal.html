@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Legal | Your Company</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/legal.js" defer></script>
+</head>
+<body>
+<div class="scroll-progress" aria-hidden="true"></div>
+<!-- Decoration only: soft glows drifting slowly behind the page at three depths -->
+<div class="backdrop" aria-hidden="true">
+  <div class="backdrop-layer depth-far">
+    <span class="orb orb-1"></span><span class="orb orb-2"></span><span class="orb orb-3"></span>
+  </div>
+  <div class="backdrop-layer depth-mid">
+    <span class="orb orb-4"></span><span class="orb orb-5"></span>
+  </div>
+  <div class="backdrop-layer depth-near">
+    <span class="orb orb-6"></span><span class="orb orb-7"></span>
+  </div>
+</div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="index.html">Your Company</a>
+    <nav class="main-nav" id="main-nav" aria-label="Main">
+      <a href="index.html"><span class="text-en">Home</span><span class="text-ar">الرئيسية</span></a>
+      <a href="store.html"><span class="text-en">Store</span><span class="text-ar">المتجر</span></a>
+      <a href="legal.html#privacy" aria-current="page"><span class="text-en">Legal</span><span class="text-ar">الشؤون القانونية</span></a>
+    </nav>
+    <div class="header-actions">
+      <button type="button" id="theme-toggle" class="icon-button" aria-label="Dark mode" aria-pressed="false">
+        <span class="icon-moon" aria-hidden="true">🌙</span><span class="icon-sun" aria-hidden="true">☀️</span>
+      </button>
+      <button type="button" id="language-toggle" class="button">
+        <span class="text-en" lang="ar">العربية</span><span class="text-ar" lang="en">English</span>
+      </button>
+      <button type="button" id="menu-toggle" class="icon-button menu-toggle" aria-expanded="false" aria-controls="main-nav">
+        <span class="visually-hidden"><span class="text-en">Menu</span><span class="text-ar">القائمة</span></span>
+        <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="container legal-page">
+  <div class="legal-intro">
+    <h1><span class="text-en">Legal</span><span class="text-ar">الشؤون القانونية</span></h1>
+    <p class="text-en">Our Privacy Policy and our Terms and Conditions, in one place and in plain language.</p>
+    <p class="text-ar">سياسة الخصوصية والشروط والأحكام في مكان واحد، وبلغة واضحة.</p>
+  </div>
+
+  <!-- The two tabs. legal.js opens the one named in the address (#privacy or #terms). -->
+  <div class="legal-tabs" role="tablist" aria-label="Legal documents">
+    <button type="button" class="tab" role="tab" id="tab-privacy" data-tab="privacy" aria-controls="privacy" aria-selected="true">
+      <span class="text-en">Privacy Policy</span><span class="text-ar">سياسة الخصوصية</span>
+    </button>
+    <button type="button" class="tab" role="tab" id="tab-terms" data-tab="terms" aria-controls="terms" aria-selected="false">
+      <span class="text-en">Terms and Conditions</span><span class="text-ar">الشروط والأحكام</span>
+    </button>
+  </div>
+
+  <!-- Panel 1: Privacy Policy -->
+  <section class="legal-panel" role="tabpanel" id="privacy" aria-labelledby="tab-privacy" tabindex="0">
+    <h2><span class="text-en">Privacy Policy</span><span class="text-ar">سياسة الخصوصية</span></h2>
+    <p class="legal-updated">
+      <span class="text-en">Last updated: <time datetime="2026-12-14">14 December 2026</time></span>
+      <span class="text-ar">آخر تحديث: <time datetime="2026-12-14">14 ديسمبر 2026</time></span>
+    </p>
+    <p class="legal-lead text-en">This policy explains what information we collect when you use this website, why we collect it, and the choices you have.</p>
+    <p class="legal-lead text-ar">توضّح هذه السياسة المعلومات التي نجمعها عند استخدامك هذا الموقع، وسبب جمعها، والخيارات المتاحة لك.</p>
+
+    <section class="legal-section">
+      <h3><span class="text-en">Information we collect</span><span class="text-ar">المعلومات التي نجمعها</span></h3>
+      <p class="text-en">We do not ask you to create an account, and the site has no sign-up form. The only information involved is:</p>
+      <p class="text-ar">لا نطلب منك إنشاء حساب، ولا يتضمّن الموقع أي نموذج للتسجيل. وتقتصر المعلومات المعنيّة على ما يلي:</p>
+      <ul class="text-en">
+        <li>The preferences you choose on the site: the light or dark theme, and English or Arabic.</li>
+        <li>The products you add to your cart in the store.</li>
+        <li>Basic technical data that every web server receives, such as your browser type and the pages you request.</li>
+      </ul>
+      <ul class="text-ar">
+        <li>التفضيلات التي تختارها في الموقع: الوضع الفاتح أو الداكن، واللغة العربية أو الإنجليزية.</li>
+        <li>المنتجات التي تضيفها إلى سلّة التسوّق في المتجر.</li>
+        <li>البيانات التقنية الأساسية التي يتلقّاها أي خادم ويب، مثل نوع المتصفّح والصفحات التي تطلبها.</li>
+      </ul>
+    </section>
+
+    <section class="legal-section">
+      <h3><span class="text-en">How we use it</span><span class="text-ar">كيف نستخدم هذه المعلومات</span></h3>
+      <p class="text-en">We use your preferences only to show the site the way you left it, and your cart only so that it is still there when you come back. We do not use this information for advertising, and we do not build a profile about you.</p>
+      <p class="text-ar">نستخدم تفضيلاتك لعرض الموقع على النحو الذي تركته عليه فحسب، ونحفظ محتوى سلّتك لتجده كما هو حين تعود. ولا نستخدم هذه المعلومات لأغراض إعلانية، ولا ننشئ ملفًّا تعريفيًّا عنك.</p>
+    </section>
+
+    <section class="legal-section">
+      <h3><span class="text-en">Cookies and local storage</span><span class="text-ar">ملفات تعريف الارتباط والتخزين المحلي</span></h3>
+      <p class="text-en">This site does not set cookies. It uses your browser's local storage (localStorage) to remember three things on your own device:</p>
+      <p class="text-ar">لا يضع هذا الموقع أي ملفات تعريف ارتباط (Cookies)، وإنما يستخدم التخزين المحلي في متصفّحك (localStorage) ليتذكّر ثلاثة أمور على جهازك أنت:</p>
+      <ul class="text-en">
+        <li><strong>Theme:</strong> the light or dark mode you chose.</li>
+        <li><strong>Language:</strong> English or Arabic.</li>
+        <li><strong>Cart:</strong> the products in your cart and their quantities.</li>
+      </ul>
+      <ul class="text-ar">
+        <li><strong>المظهر:</strong> الوضع الفاتح أو الداكن الذي اخترته.</li>
+        <li><strong>اللغة:</strong> العربية أو الإنجليزية.</li>
+        <li><strong>السلّة:</strong> المنتجات الموجودة في سلّتك وكمّياتها.</li>
+      </ul>
+      <p class="text-en">This data stays in your browser and is never sent to us. You can delete it at any time by clearing this site's data in your browser settings.</p>
+      <p class="text-ar">تبقى هذه البيانات في متصفّحك ولا تُرسَل إلينا، ويمكنك حذفها متى شئت بمسح بيانات هذا الموقع من إعدادات المتصفّح.</p>
+    </section>
+
+    <section class="legal-section">
+      <h3><span class="text-en">Sharing</span><span class="text-ar">مشاركة المعلومات</span></h3>
+      <p class="text-en">The store loads its products from a public test API (FakeStoreAPI). When you open the store, your browser asks that API's server for the product list directly, so, like any server, it receives your IP address and browser type. We never send it your preferences or your cart, and we do not sell, rent or share personal information with anyone.</p>
+      <p class="text-ar">يجلب المتجر منتجاته من واجهة برمجية (API) تجريبية عامة هي FakeStoreAPI. فعند فتحك المتجر يطلب متصفّحك قائمة المنتجات من خادم تلك الواجهة مباشرةً، فيتلقّى ذلك الخادم، كأي خادم آخر، عنوان IP الخاص بك ونوع متصفّحك. ولا نرسل إليه تفضيلاتك ولا محتوى سلّتك، ولا نبيع أي معلومات شخصية ولا نؤجّرها ولا نشاركها مع أي جهة.</p>
+    </section>
+
+    <section class="legal-section">
+      <h3><span class="text-en">Your rights</span><span class="text-ar">حقوقك</span></h3>
+      <p class="text-en">Because your preferences and your cart are stored only on your device, you are in full control of them. You can:</p>
+      <p class="text-ar">لمّا كانت تفضيلاتك وسلّتك مخزّنة على جهازك وحده، فأنت صاحب التحكّم الكامل فيها، إذ يمكنك:</p>
+      <ul class="text-en">
+        <li>see them in your browser's developer tools, under Application and then Local Storage;</li>
+        <li>change them at any time with the buttons on the site;</li>
+        <li>delete them by clearing this site's data.</li>
+      </ul>
+      <ul class="text-ar">
+        <li>الاطّلاع عليها في أدوات المطوّر بمتصفّحك، ضمن Local Storage في تبويب Application؛</li>
+        <li>تغييرها في أي وقت من خلال الأزرار الموجودة في الموقع؛</li>
+        <li>حذفها بمسح بيانات هذا الموقع من المتصفّح.</li>
+      </ul>
+      <p class="text-en">If you have a question about any information we may hold, contact us and we will reply within 30 days.</p>
+      <p class="text-ar">وإن كان لديك استفسار عن أي معلومات قد تكون لدينا، فتواصل معنا وسنردّ عليك خلال 30 يومًا.</p>
+    </section>
+
+    <section class="legal-section">
+      <h3><span class="text-en">Data retention</span><span class="text-ar">مدة الاحتفاظ بالبيانات</span></h3>
+      <p class="text-en">Data in local storage stays on your device until you clear it; we do not set an expiry date for it. Our hosting provider may keep standard server logs for a short time for security reasons, after which they are deleted.</p>
+      <p class="text-ar">تبقى البيانات المخزّنة محليًّا على جهازك إلى أن تمسحها بنفسك، إذ لا نحدّد لها تاريخ انتهاء. وقد يحتفظ مزوّد الاستضافة بسجلّات الخادم المعتادة مدّةً قصيرة لأغراض أمنية، ثم تُحذَف.</p>
+    </section>
+
+    <section class="legal-section">
+      <h3><span class="text-en">Contact us</span><span class="text-ar">تواصل معنا</span></h3>
+      <p class="text-en">If you have any questions about this policy, email us at <a href="mailto:privacy@example.com">privacy@example.com</a>.</p>
+      <p class="text-ar">إن كانت لديك أي أسئلة حول هذه السياسة، فراسلنا على البريد الإلكتروني <a href="mailto:privacy@example.com">privacy@example.com</a>.</p>
+    </section>
+  </section>
+
+  <!-- Panel 2: Terms and Conditions (hidden until its tab is opened) -->
+  <section class="legal-panel" role="tabpanel" id="terms" aria-labelledby="tab-terms" tabindex="0" hidden>
+    <h2><span class="text-en">Terms and Conditions</span><span class="text-ar">الشروط والأحكام</span></h2>
+    <p class="legal-updated">
+      <span class="text-en">Last updated: <time datetime="2026-12-14">14 December 2026</time></span>
+      <span class="text-ar">آخر تحديث: <time datetime="2026-12-14">14 ديسمبر 2026</time></span>
+    </p>
+    <p class="legal-lead text-en">These terms set the rules for using this website. Please read them carefully: by using the site, you agree to them.</p>
+    <p class="legal-lead text-ar">تحدّد هذه الشروط قواعد استخدام هذا الموقع، فنرجو قراءتها بعناية، إذ إن استخدامك الموقع يعني موافقتك عليها.</p>
+
+    <section class="legal-section">
+      <h3><span class="text-en">Acceptance of terms</span><span class="text-ar">قبول الشروط</span></h3>
+      <p class="text-en">By opening or using this website, you accept these terms and our <a href="legal.html#privacy">Privacy Policy</a>. If you do not agree with them, please do not use the site.</p>
+      <p class="text-ar">بفتحك هذا الموقع أو استخدامه فإنك تقبل هذه الشروط و<a href="legal.html#privacy">سياسة الخصوصية</a>. فإن لم توافق عليها، فنرجو ألّا تستخدم الموقع.</p>
+    </section>
+
+    <section class="legal-section">
+      <h3><span class="text-en">Use of the website</span><span class="text-ar">استخدام الموقع</span></h3>
+      <p class="text-en">You may browse the site and use its features for personal, non-commercial purposes. You agree not to:</p>
+      <p class="text-ar">يحقّ لك تصفّح الموقع واستخدام ميزاته لأغراض شخصية غير تجارية، وتتعهّد بألّا:</p>
+      <ul class="text-en">
+        <li>try to disrupt the site or the services it relies on;</li>
+        <li>copy large parts of the site or collect its content automatically;</li>
+        <li>use the site for anything unlawful.</li>
+      </ul>
+      <ul class="text-ar">
+        <li>تحاول تعطيل الموقع أو الخدمات التي يعتمد عليها؛</li>
+        <li>تنسخ أجزاءً كبيرة من الموقع أو تجمع محتواه بطريقة آلية؛</li>
+        <li>تستخدم الموقع في أي غرض مخالف للقانون.</li>
+      </ul>
+    </section>
+
+    <section class="legal-section">
+      <h3><span class="text-en">Products and prices</span><span class="text-ar">المنتجات والأسعار</span></h3>
+      <p class="text-en">The store is a demonstration. Its products, prices, images and ratings are demo data from a public test API (FakeStoreAPI); they are not real offers. Nothing can be bought on this site, and no order or payment is ever taken.</p>
+      <p class="text-ar">المتجر مخصّص للعرض والتجربة فقط، فالمنتجات والأسعار والصور والتقييمات فيه بيانات تجريبية مصدرها واجهة برمجية (API) تجريبية عامة هي FakeStoreAPI، وليست عروضًا حقيقية. ولا يمكن شراء أي شيء من هذا الموقع، ولا يُستقبَل فيه أي طلب أو دفع.</p>
+      <a class="legal-link" href="store.html">
+        <span class="text-en">Browse the store</span><span class="text-ar">تصفّح المتجر</span>
+        <span class="icon-arrow" aria-hidden="true">→</span>
+      </a>
+    </section>
+
+    <section class="legal-section">
+      <h3><span class="text-en">Intellectual property</span><span class="text-ar">الملكية الفكرية</span></h3>
+      <p class="text-en">The design, text and code of this site belong to Your Company unless stated otherwise. Product names and images in the store belong to their owners and are shown for demonstration only.</p>
+      <p class="text-ar">تعود ملكية تصميم هذا الموقع ونصوصه وشيفرته البرمجية إلى شركتنا ما لم يُذكَر خلاف ذلك. أمّا أسماء المنتجات وصورها في المتجر فهي ملك لأصحابها، وتُعرَض لأغراض التجربة فقط.</p>
+    </section>
+
+    <section class="legal-section">
+      <h3><span class="text-en">Limitation of liability</span><span class="text-ar">حدود المسؤولية</span></h3>
+      <p class="text-en">The site is provided “as is”. We work to keep it accurate and available, but we do not guarantee that it will always be free of errors or online, and we are not liable for any loss that results from using it.</p>
+      <p class="text-ar">يُقدَّم الموقع «كما هو». ونحرص على أن يكون دقيقًا ومتاحًا، غير أنّنا لا نضمن خلوّه من الأخطاء ولا إتاحته في جميع الأوقات، ولا نتحمّل المسؤولية عن أي خسارة تنتج عن استخدامه.</p>
+    </section>
+
+    <section class="legal-section">
+      <h3><span class="text-en">Changes to these terms</span><span class="text-ar">التعديلات على هذه الشروط</span></h3>
+      <p class="text-en">We may update these terms from time to time. When we do, we change the “Last updated” date at the top of this page. Using the site after a change means you accept the new terms.</p>
+      <p class="text-ar">قد نحدّث هذه الشروط من حين إلى آخر، وعندئذٍ نغيّر تاريخ «آخر تحديث» في أعلى هذه الصفحة. ويُعدّ استمرارك في استخدام الموقع بعد أي تعديل قبولًا للشروط الجديدة.</p>
+    </section>
+
+    <section class="legal-section">
+      <h3><span class="text-en">Contact</span><span class="text-ar">التواصل</span></h3>
+      <p class="text-en">Questions about these terms? Email us at <a href="mailto:legal@example.com">legal@example.com</a>.</p>
+      <p class="text-ar">لأي استفسار عن هذه الشروط، راسلنا على البريد الإلكتروني <a href="mailto:legal@example.com">legal@example.com</a>.</p>
+    </section>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <nav aria-label="Footer">
+    <a href="index.html">Home</a>
+    <a href="store.html">Store</a>
+    <a href="legal.html#privacy">Privacy Policy</a>
+    <a href="legal.html#terms">Terms and Conditions</a>
+  </nav>
+  <p>© 2026 Your Company</p>
+</footer>
+</body>
+</html>

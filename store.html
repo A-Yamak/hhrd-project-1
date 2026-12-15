@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Store | Your Company</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/store.js" defer></script>
+</head>
+<body>
+<div class="scroll-progress" aria-hidden="true"></div>
+<!-- Decoration only: soft glows drifting slowly behind the page at three depths -->
+<div class="backdrop" aria-hidden="true">
+  <div class="backdrop-layer depth-far">
+    <span class="orb orb-1"></span><span class="orb orb-2"></span><span class="orb orb-3"></span>
+  </div>
+  <div class="backdrop-layer depth-mid">
+    <span class="orb orb-4"></span><span class="orb orb-5"></span>
+  </div>
+  <div class="backdrop-layer depth-near">
+    <span class="orb orb-6"></span><span class="orb orb-7"></span>
+  </div>
+</div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="index.html">Your Company</a>
+    <nav class="main-nav" id="main-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="store.html" aria-current="page">Store</a>
+      <a href="legal.html#privacy">Legal</a>
+    </nav>
+    <div class="header-actions">
+      <button type="button" id="theme-toggle" class="icon-button" aria-label="Dark mode" aria-pressed="false">
+        <span class="icon-moon" aria-hidden="true">🌙</span><span class="icon-sun" aria-hidden="true">☀️</span>
+      </button>
+      <button type="button" id="menu-toggle" class="icon-button menu-toggle" aria-expanded="false" aria-controls="main-nav">
+        <span class="visually-hidden">Menu</span>
+        <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- The floating cart: it stays in the corner of the screen. Its name says how many items are inside -->
+<button type="button" id="cart-button" class="cart-fab" aria-label="Cart, 0 items">
+  <svg class="cart-fab-icon" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"
+    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="9" cy="20" r="1.5"/>
+    <circle cx="18" cy="20" r="1.5"/>
+    <path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L21 7H6"/>
+  </svg>
+  <span id="cart-count" class="cart-count">0</span>
+</button>
+
+<main>
+  <div class="container store-hero">
+    <p class="store-eyebrow">Demo shop</p>
+    <h1>Store</h1>
+    <p class="store-intro">Browse twenty real products from the Fake Store API. Search, filter and sort them, then add your favourites to the cart.</p>
+  </div>
+
+  <!-- Search, filter, sort and view: everything runs in the browser on the products we fetched once -->
+  <section class="container store-controls" aria-label="Product controls">
+    <div class="store-field store-field-search">
+      <label for="search">Search products</label>
+      <input type="search" id="search" placeholder="For example: jacket" autocomplete="off">
+    </div>
+
+    <div class="store-field">
+      <label for="category">Category</label>
+      <!-- While loading, a skeleton sits on top of the select so nothing jumps -->
+      <div class="store-select-wrap is-loading" id="category-field">
+        <select id="category" disabled>
+          <option value="all">All</option>
+        </select>
+        <div class="skeleton skeleton-select" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <div class="store-field">
+      <label for="sort">Sort by</label>
+      <select id="sort">
+        <option value="default" disabled selected>Choose an order</option>
+        <option value="price-asc">Price: low to high</option>
+        <option value="price-desc">Price: high to low</option>
+      </select>
+    </div>
+
+    <div class="store-view" role="group" aria-label="View">
+      <button type="button" id="grid-view" class="button store-view-button" aria-pressed="true">
+        <span aria-hidden="true">▦</span> Grid
+      </button>
+      <button type="button" id="list-view" class="button store-view-button" aria-pressed="false">
+        <span aria-hidden="true">☰</span> List
+      </button>
+    </div>
+  </section>
+
+  <div class="container store-results">
+    <div class="store-results-bar">
+      <h2 class="visually-hidden" id="products-heading">Products</h2>
+      <p class="store-summary" id="results-summary" tabindex="-1" role="status">Loading products…</p>
+    </div>
+
+    <section class="products" id="products" aria-busy="true" aria-labelledby="products-heading"></section>
+
+    <nav class="pagination" id="pagination" aria-label="Pagination"></nav>
+
+    <!-- Short messages for screen readers, for example "Added to cart" -->
+    <p class="visually-hidden" id="store-status" role="status" aria-live="polite"></p>
+  </div>
+</main>
+
+<!-- Product details: filled from the products we already have, no new request -->
+<dialog id="product-dialog" class="store-dialog" aria-labelledby="product-dialog-title">
+  <div class="dialog-inner">
+    <div class="dialog-header">
+      <h2 class="dialog-title" id="product-dialog-title">Product details</h2>
+      <button type="button" class="icon-button dialog-close" aria-label="Close">✕</button>
+    </div>
+    <div class="dialog-body" id="product-dialog-body"></div>
+  </div>
+</dialog>
+
+<!-- The cart -->
+<dialog id="cart-dialog" class="store-dialog" aria-labelledby="cart-dialog-title">
+  <div class="dialog-inner">
+    <div class="dialog-header">
+      <h2 class="dialog-title" id="cart-dialog-title">Your cart</h2>
+      <button type="button" class="icon-button dialog-close" aria-label="Close">✕</button>
+    </div>
+    <div class="dialog-body" id="cart-dialog-body"></div>
+    <div class="dialog-footer cart-summary" id="cart-summary" hidden>
+      <p class="cart-total">
+        <span>Total</span>
+        <span id="cart-total">$0.00</span>
+      </p>
+      <p class="cart-note">Checkout is not part of this demo.</p>
+    </div>
+  </div>
+</dialog>
+
+<!-- Asks before a product leaves the cart. It opens on top of the cart.
+     method="dialog": each button closes it and leaves its value in returnValue -->
+<dialog id="confirm-dialog" class="store-dialog confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+  <form method="dialog" class="confirm-inner">
+    <div class="confirm-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor"
+        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path class="confirm-icon-lid" d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/>
+        <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"/>
+      </svg>
+    </div>
+    <h2 class="confirm-title" id="confirm-title">Remove this product?</h2>
+    <div class="confirm-product">
+      <img id="confirm-image" src="" alt="" width="48" height="48">
+      <div>
+        <p class="confirm-product-title" id="confirm-product-title"></p>
+        <p class="confirm-product-meta" id="confirm-product-meta"></p>
+      </div>
+    </div>
+    <p class="confirm-text" id="confirm-text">It will leave your cart. You can add it again from the store at any time.</p>
+    <div class="confirm-actions">
+      <!-- "Keep it" gets the focus first, so a quick Enter never deletes anything -->
+      <button type="submit" value="keep" class="button" autofocus>Keep it</button>
+      <button type="submit" value="remove" class="button button-danger">Remove</button>
+    </div>
+  </form>
+</dialog>
+
+<footer class="site-footer">
+  <nav aria-label="Footer">
+    <a href="index.html">Home</a>
+    <a href="store.html">Store</a>
+    <a href="legal.html#privacy">Privacy Policy</a>
+    <a href="legal.html#terms">Terms and Conditions</a>
+  </nav>
+  <p>© 2026 Your Company</p>
+</footer>
+</body>
+</html>
