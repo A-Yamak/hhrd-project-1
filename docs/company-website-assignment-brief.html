@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Company Website Assignment</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: an assignment sheet in two languages. Sticky bar (view switch + two copy buttons), one readable column. */
+:root{
+  --bg:#F3F5F9; --paper:#FFFFFF; --ink:#101A2B; --muted:#5B6A80; --line:#D9E0EA; --accent:#2F6FE0; --accent-soft:#E4ECFC;
+  --good:#0E8A5C; --good-soft:#DFF3EA; --bad:#C9353D; --warn:#B66A00; --warn-soft:#FBF0DC;
+  --code-bg:#0F1A2B; --code-ink:#DCE6F5;
+  --f-display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
+  --f-body:'IBM Plex Sans',system-ui,-apple-system,sans-serif;
+  --f-ar-display:'Readex Pro','IBM Plex Sans Arabic','Geeza Pro',Tahoma,sans-serif;
+  --f-ar:'IBM Plex Sans Arabic','Geeza Pro',Tahoma,sans-serif;
+  --f-mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#070C16; --paper:#0E1626; --ink:#E7EDF7; --muted:#93A2BA; --line:#22304A; --accent:#6BA3FF; --accent-soft:#16284A;
+  --good:#3CCB8F; --good-soft:#0E2E22; --bad:#FF7479; --warn:#FFB44A; --warn-soft:#352610;
+  --code-bg:#060B15; --code-ink:#DCE6F5; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#070C16; --paper:#0E1626; --ink:#E7EDF7; --muted:#93A2BA; --line:#22304A; --accent:#6BA3FF; --accent-soft:#16284A;
+  --good:#3CCB8F; --good-soft:#0E2E22; --bad:#FF7479; --warn:#FFB44A; --warn-soft:#352610;
+  --code-bg:#060B15; --code-ink:#DCE6F5; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--f-body);margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--paper);z-index:10}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:880px;margin:0 auto;display:flex;align-items:center;flex-wrap:wrap;gap:10px 12px;padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.bar-t{font:600 15px/1.2 var(--f-display);min-width:0;flex:1 1 180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.seg{display:inline-flex;padding:3px;border-radius:11px;background:var(--bg);border:1px solid var(--line)}
+.seg button{all:unset;cursor:pointer;padding:7px 12px;border-radius:8px;font:600 14px/1 var(--f-body);color:var(--muted)}
+.seg button[lang="ar"]{font-family:var(--f-ar)}
+.seg button[aria-pressed="true"]{background:var(--paper);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.seg button:focus-visible,.copy:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.copy{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border-radius:10px;background:var(--accent);color:#fff;font:600 14px/1 var(--f-body);white-space:nowrap;transition:transform .15s,background .2s}
+.copy[lang="ar"]{font-family:var(--f-ar)}
+.copy:hover{transform:translateY(-1px)}
+.copy.done{background:var(--good)}
+.wrap{max-width:880px;margin:0 auto;padding-block:28px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.sheet{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,5vw,48px)}
+h1{font:800 clamp(30px,5vw,44px)/1.1 var(--f-display);letter-spacing:-.015em;margin:0 0 10px;text-wrap:balance}
+h2{font:800 25px/1.25 var(--f-display);margin:44px 0 12px;padding-top:28px;border-top:1px solid var(--line);text-wrap:balance;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+h3{font:600 18px/1.35 var(--f-display);margin:26px 0 8px}
+p{margin:0 0 12px;max-width:68ch}
+ul,ol{margin:0 0 14px;padding-inline-start:22px}
+li{margin:4px 0;max-width:66ch}
+li::marker{color:var(--muted)}
+code{font:500 .88em/1 var(--f-mono);background:var(--accent-soft);color:var(--ink);padding:.12em .36em;border-radius:5px;overflow-wrap:anywhere;direction:ltr;unicode-bidi:isolate}
+a{color:var(--accent)}
+.lead{font-size:18px;color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.pill{display:inline-flex;align-items:center;padding:5px 11px;border-radius:999px;border:1px solid var(--line);font:600 13px/1.3 var(--f-body);color:var(--muted)}
+.tag{font:600 12px/1 var(--f-body);padding:6px 9px;border-radius:7px;background:var(--accent-soft);color:var(--accent);letter-spacing:.02em}
+.must{background:var(--good-soft);color:var(--good)}
+.tblw{overflow-x:auto;margin:0 0 14px}
+table{border-collapse:collapse;width:100%;min-width:460px;font-size:15px}
+th,td{text-align:start;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px/1.2 var(--f-body);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+blockquote{margin:16px 0;padding:14px 18px;border-radius:12px;background:var(--warn-soft);border:1px solid color-mix(in srgb,var(--warn) 35%,transparent)}
+blockquote p:last-child,blockquote ul:last-child{margin-bottom:0}
+pre{margin:0 0 14px;padding:14px 16px;border-radius:12px;background:var(--code-bg);color:var(--code-ink);font:400 14px/1.6 var(--f-mono);overflow-x:auto;direction:ltr;text-align:left}
+pre code{background:none;color:inherit;padding:0;font-size:inherit;overflow-wrap:normal}
+.lbl{display:inline-flex;align-items:center;gap:6px;font:600 13px/1.2 var(--f-body);text-transform:uppercase;letter-spacing:.05em;margin:0 0 8px}
+.lbl.good{color:var(--good)} .lbl.bad{color:var(--bad)}
+.dont pre{box-shadow:inset 4px 0 0 var(--bad)} .do pre{box-shadow:inset 4px 0 0 var(--good)}
+ul.check{list-style:none;padding-inline-start:0}
+ul.check li{display:flex;gap:10px;align-items:flex-start}
+ul.check li::before{content:"";flex:none;width:18px;height:18px;margin-top:5px;border:2px solid var(--muted);border-radius:5px}
+/* Arabic version */
+.sheet[lang="ar"]{font-family:var(--f-ar);line-height:1.85}
+.sheet[lang="ar"] :is(h1,h2,h3){font-family:var(--f-ar-display);letter-spacing:0}
+.sheet[lang="ar"] :is(.lbl,th,.pill,.tag){font-family:var(--f-ar);letter-spacing:0;text-transform:none}
+.fallback{margin-bottom:16px}
+.fallback textarea{width:100%;height:240px;font:400 13px/1.5 var(--f-mono);border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion: reduce){.copy{transition:none}}
+</style>
+
+<div class="bar">
+  <div class="bar-in">
+    <div class="bar-t">Assignment 1 · التكليف 1</div>
+    <div class="seg" role="group" aria-label="Choose the language to read">
+      <button type="button" id="viewEn" lang="en" aria-pressed="true">English</button>
+      <button type="button" id="viewAr" lang="ar" aria-pressed="false">العربية</button>
+    </div>
+    <button class="copy" type="button" id="copyEn" lang="en" data-src="briefEn" data-idle="Copy English" data-ok="Copied">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copy English</span>
+    </button>
+    <button class="copy" type="button" id="copyAr" lang="ar" data-src="briefAr" data-idle="نسخ العربية" data-ok="تم النسخ">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>نسخ العربية</span>
+    </button>
+  </div>
+</div>
+<p class="sr" id="copyStatus" aria-live="polite"></p>
+
+<main class="wrap">
+  <div class="fallback" id="fallback" hidden>
+    <p><strong>Copying was blocked here.</strong> The text is selected below: press Cmd + C (Mac) or Ctrl + C (Windows).</p>
+    <label class="sr" for="fallbackText">Brief text</label>
+    <textarea id="fallbackText" readonly></textarea>
+  </div>
+
+  <!-- ================= ENGLISH ================= -->
+  <article class="sheet" id="briefEn" lang="en" dir="ltr">
+    <h1>Assignment 1: A Software Company Website</h1>
+    <p class="lead">Put everything you've learned in HTML, CSS, JavaScript and GitHub into practice by building a small, three-page website for a software company.</p>
+    <div class="meta" data-nocopy><span class="pill">3 pages</span><span class="pill">Plain HTML, CSS and JavaScript</span><span class="pill">Submitted as a GitHub repository link</span></div>
+
+    <h2>Before you start</h2>
+    <ul>
+      <li>Create a <strong>new public GitHub repository</strong> for this project.</li>
+      <li>Work with <code>git clone</code>, <code>git commit</code> and <code>git push</code>. Never download your project as a ZIP.</li>
+      <li>Commit as you work: small commits with clear messages (for example, <code>Add debounced search</code>), not one big commit at the end.</li>
+      <li><strong>Submission:</strong> paste the link to your public repository. Add a few screenshots of your pages to your <code>README</code>.</li>
+    </ul>
+
+    <h2>The three pages</h2>
+    <div class="tblw"><table>
+      <thead><tr><th>Page</th><th>File</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td>Landing page</td><td><code>index.html</code></td><td>Markets the company's software services</td></tr>
+        <tr><td>E-Store</td><td><code>store.html</code></td><td>A working store, built on a real API</td></tr>
+        <tr><td>Legal</td><td><code>legal.html</code></td><td>Privacy Policy and Terms and Conditions, in two tabs</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>Shared across all three pages</h2>
+    <h3>An identical footer</h3>
+    <ul>
+      <li>The footer is <strong>exactly the same in all three files</strong>: the same HTML, the same links and the same look.</li>
+      <li>It links to Home (<code>index.html</code>), Store (<code>store.html</code>), Privacy Policy (<code>legal.html#privacy</code>) and Terms and Conditions (<code>legal.html#terms</code>).</li>
+      <li>Keep its styles in the shared <code>css/styles.css</code>.</li>
+    </ul>
+    <h3>Light and dark themes</h3>
+    <ul>
+      <li>Every page supports a light theme and a dark theme.</li>
+      <li>By default, follow the visitor's system setting (<code>prefers-color-scheme</code>), with a toggle that overrides it. The choice is remembered in <code>localStorage</code>.</li>
+      <li>Define colors as CSS variables (custom properties), so switching the theme only changes their values.</li>
+    </ul>
+    <h3>Responsive</h3>
+    <ul>
+      <li>All three pages are fully responsive: check them at phone (375px), tablet (768px) and desktop (1280px) widths.</li>
+    </ul>
+
+    <h2>Linking your pages and files <span class="tag">read this first</span></h2>
+    <p>Your pages link to each other with <code>&lt;a href="..."&gt;</code>, and to your CSS, JavaScript and images with <code>href</code> and <code>src</code>. Every one of these paths must be <strong>relative</strong>: written from where the current file is, not from your computer's folders.</p>
+    <h3>A suggested project structure</h3>
+<pre><code>company-website/
+├── index.html
+├── store.html
+├── legal.html
+├── css/
+│   └── styles.css
+├── js/
+│   ├── landing.js
+│   ├── store.js
+│   └── legal.js
+└── images/
+    └── hero.webp</code></pre>
+    <div class="do">
+      <div class="lbl good">✓ Do: relative paths</div>
+<pre><code>&lt;a href="store.html"&gt;Visit the store&lt;/a&gt;
+&lt;a href="legal.html#terms"&gt;Terms and Conditions&lt;/a&gt;
+&lt;link rel="stylesheet" href="css/styles.css"&gt;
+&lt;script src="js/store.js" defer&gt;&lt;/script&gt;
+&lt;img src="images/hero.webp" alt="Our team at work"&gt;</code></pre>
+    </div>
+    <div class="dont">
+      <div class="lbl bad">✗ Don't: full paths from your computer</div>
+<pre><code>&lt;a href="C:\Users\YourName\Desktop\company-website\store.html"&gt;
+&lt;a href="/Users/yourname/Desktop/company-website/store.html"&gt;
+&lt;a href="file:///C:/Users/YourName/Desktop/company-website/store.html"&gt;</code></pre>
+    </div>
+    <ul>
+      <li><strong>Why:</strong> a full path points to a folder that exists only on your computer. When your instructor downloads your repository, that folder doesn't exist on their device, so every link breaks.</li>
+      <li><strong>Don't start a path with <code>/</code>.</strong> When a page is opened from a folder, <code>/store.html</code> points to the top of the whole disk, not to your project.</li>
+      <li><strong>Going up a folder:</strong> use <code>../</code>. For example, a file inside <code>pages/</code> links home with <code>href="../index.html"</code>.</li>
+      <li><strong>Letter case can matter.</strong> Windows and Mac usually treat <code>Store.html</code> and <code>store.html</code> as the same file, but other systems don't, so a link can work for you and break for someone else. Use lowercase file names with hyphens and no spaces, like <code>hero-image.webp</code>.</li>    </ul>
+
+    <h2><span class="tag">Page 1</span> Landing page (<code>index.html</code>)</h2>
+    <h3>Structure and hierarchy</h3>
+    <ul>
+      <li>Use semantic elements: <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;footer&gt;</code>.</li>
+      <li>One <code>&lt;h1&gt;</code> for the page, an <code>&lt;h2&gt;</code> for each section, and <code>&lt;h3&gt;</code> for card titles.</li>
+      <li>Suggested sections: Hero, Services, Projects, Contact, Footer.</li>
+    </ul>
+    <h3>Headroom header</h3>
+    <ul>
+      <li>The header hides when the user scrolls down, and comes back when they scroll up.</li>
+      <li>At the very top of the page, it is always visible.</li>
+    </ul>
+    <h3>Scroll animations</h3>
+    <ul>
+      <li>The first time each section scrolls into view, it animates in. Use <code>IntersectionObserver</code>.</li>
+      <li>Each animation plays <strong>once</strong>, not every time the section enters the screen.</li>
+      <li>If the visitor's system asks for reduced motion (<code>prefers-reduced-motion</code>), show the content without animating it.</li>
+    </ul>
+    <h3>Cards</h3>
+    <ul>
+      <li>Hovering a card gives clear feedback: for example a lift, a shadow and a smooth transition.</li>
+      <li>Keyboard users get the same feedback when the card is focused (<code>:focus-visible</code>).</li>
+    </ul>
+    <h3>Projects (3 cards)</h3>
+    <ol>
+      <li><strong>E-Store:</strong> available. Clicking it opens <code>store.html</code>.</li>
+      <li><strong>Project 2</strong> and <strong>Project 3:</strong> unavailable.
+        <ul>
+          <li>They look disabled (muted colors and a visible <strong>"Coming soon"</strong> badge) and cannot be clicked.</li>
+          <li>They show an <strong>"Unavailable"</strong> tooltip on hover, on keyboard focus, and on tap. Phones have no hover.</li>
+          <li>Mark them with <code>aria-disabled="true"</code>.</li>
+        </ul>
+      </li>
+    </ol>
+    <h3>Right-to-left (RTL)</h3>
+    <ul>
+      <li>The landing page works in English (left-to-right) and in Arabic (right-to-left).</li>
+      <li>A button switches the language by setting <code>dir</code> and <code>lang</code> on <code>&lt;html&gt;</code> (for example <code>dir="rtl" lang="ar"</code>). The choice is remembered in <code>localStorage</code>.</li>
+      <li>Use CSS logical properties (<code>margin-inline-start</code>, <code>padding-inline</code>, <code>inset-inline-start</code>, <code>text-align: start</code>), so the whole layout mirrors without a second stylesheet.</li>
+      <li>Icons that point in a direction, such as arrows, flip in RTL.</li>
+    </ul>
+
+    <h2><span class="tag">Page 2</span> E-Store (<code>store.html</code>)</h2>
+    <h3>The API: <a href="https://fakestoreapi.com/docs" target="_blank" rel="noopener">Fake Store API</a></h3>
+    <p>Use only <strong>products</strong>, <strong>categories</strong> and <strong>cart</strong>.</p>
+    <ul>
+      <li><code>GET https://fakestoreapi.com/products</code> returns all products.</li>
+      <li><code>GET https://fakestoreapi.com/products/categories</code> returns all categories.</li>
+    </ul>
+    <blockquote>
+      <p><strong>Important: read before you start.</strong></p>
+      <ul>
+        <li>The API has only <strong>20 products</strong> and <strong>no search or pagination</strong>. Fetch the products <strong>once</strong>, then do search, filters, sorting and pagination <strong>in the browser</strong>, on the array you fetched.</li>
+        <li>The API <strong>does not save carts</strong>: a cart you send to it is gone if you ask for it again. Keep the cart in your own JavaScript state and save it in <code>localStorage</code>, so it survives a page reload.</li>
+      </ul>
+    </blockquote>
+    <h3>Loading, empty and error states</h3>
+    <ul>
+      <li><strong>Skeletons:</strong> while products are loading, show skeleton cards with the same shape as the real cards, and a skeleton for the category filter.</li>
+      <li><strong>Loading feedback:</strong> buttons that start an action, like "Add to cart", show that something is happening.</li>
+      <li><strong>Empty state:</strong> if nothing matches, show a clear message such as <em>No products match "xyz"</em>, with a way to clear the filters.</li>
+      <li><strong>Error state:</strong> if the request fails, show <em>Could not load products</em> with a <strong>Try again</strong> button.</li>
+    </ul>
+    <h3>Search (debounced)</h3>
+    <ul>
+      <li>Search product titles as the user types.</li>
+      <li>Debounce it by 300 ms, so the search runs once after the user stops typing, not on every key.</li>
+      <li>Log each run, for example <code>[search] running for "shirt"</code>, to prove the debounce works.</li>
+    </ul>
+    <h3>Filters</h3>
+    <ul>
+      <li>A category filter, built from the categories the API returns.</li>
+      <li>Search and the category filter work together.</li>
+    </ul>
+    <h3>Sort by price</h3>
+    <ul>
+      <li>A sort control with two choices: price from low to high, and price from high to low.</li>
+      <li>Sorting works together with search and the category filter.</li>
+    </ul>
+    <h3>Pagination</h3>
+    <ul>
+      <li>8 products per page, with Previous, Next and page-number buttons.</li>
+      <li>Previous is disabled on the first page, and Next is disabled on the last page.</li>
+      <li>Show where the user is, for example <em>Showing 9–16 of 20</em>.</li>
+      <li>Changing the search, the filter or the sort takes the user back to page 1.</li>
+      <li>The order matters: <strong>filter, then search, then sort, then paginate</strong>.</li>
+    </ul>
+    <h3>Grid and list views</h3>
+    <ul>
+      <li>A toggle switches the products between a grid view and a list view.</li>
+      <li>The switch works by changing <strong>one class on the container</strong>; CSS does the rest.</li>
+      <li>The toggle shows which view is active (<code>aria-pressed</code>), and the choice is remembered in <code>localStorage</code>.</li>
+      <li>Be ready to explain how the switch works.</li>
+    </ul>
+    <h3>Product details</h3>
+    <ul>
+      <li>Clicking a product opens its details in a modal: image, title, price, category, description and an "Add to cart" button.</li>
+      <li>It follows the same modal rules as the cart below.</li>
+    </ul>
+    <h3>Cart</h3>
+    <ul>
+      <li>Adding a product gives clear, gentle feedback: for example, the button confirms the add and the cart count in the header animates.</li>
+      <li>In the cart, the user can increase or decrease quantities, remove items, and see the total.</li>
+      <li><strong>The cart opens in a modal.</strong> Use <code>&lt;dialog&gt;</code> with <code>showModal()</code>:
+        <ul>
+          <li>The background is greyed out, and the page behind it does not scroll.</li>
+          <li>It closes with the Esc key, a close button, or a click on the background.</li>
+          <li>When it closes, focus returns to the button that opened it.</li>
+        </ul>
+      </li>
+    </ul>
+    <h3>Footer</h3>
+    <ul>
+      <li>Uses the shared footer (see <em>Shared across all three pages</em>).</li>
+    </ul>
+    <h3>Safety</h3>
+    <ul>
+      <li>Put product text on the page with <code>textContent</code> or <code>createElement</code>. Never insert API text as raw HTML.</li>
+    </ul>
+    <h3>Developer tools</h3>
+    <ul>
+      <li><strong>Network tab:</strong> confirm that the products and categories requests are each made once and return <code>200</code>. Include a screenshot in your <code>README</code>.</li>
+      <li><strong>Console:</strong> log important moments with a clear prefix, like <code>[cart] added product 5</code> or <code>[filter] category = electronics</code>. There must be <strong>no errors</strong> in the console when you submit.</li>
+    </ul>
+
+    <h2><span class="tag">Page 3</span> Legal (<code>legal.html</code>)</h2>
+    <ul>
+      <li>Two tabs: <strong>Privacy Policy</strong> and <strong>Terms and Conditions</strong>.</li>
+      <li>The address decides which tab opens: <code>legal.html#privacy</code> opens Privacy Policy, and <code>legal.html#terms</code> opens Terms and Conditions. The footer links must open the right tab.</li>
+      <li>The tabs work with the keyboard as well as the mouse.</li>
+      <li><strong>Right-to-left (RTL):</strong> the page works in English (LTR) and Arabic (RTL), the same way as the landing page. The tabs and their content mirror correctly.</li>
+      <li>Placeholder text is fine, but use realistic headings and sections, in both English and Arabic.</li>
+    </ul>
+
+    <h2>Out of scope: do not build these</h2>
+    <ul>
+      <li>Checkout or payment.</li>
+      <li>Login, sign-up or user accounts.</li>
+      <li>Your own backend or database.</li>
+      <li>Frameworks like React or Vue. Use plain HTML, CSS and JavaScript.</li>
+    </ul>
+
+    <h2>Before you submit</h2>
+    <ul class="check">
+      <li>The repository is public, with clear commits and a <code>README</code> that has screenshots.</li>
+      <li>Every link, stylesheet, script and image uses a relative path: no <code>C:\</code>, <code>/Users/</code> or <code>file:///</code>, and no path starting with <code>/</code>.</li>      <li>The footer is exactly the same in all three files.</li>
+      <li>Light and dark themes work on all three pages, and the choice is remembered.</li>
+      <li>RTL works on the landing page and on the legal page.</li>
+      <li>All three pages work at 375px, 768px and 1280px.</li>
+      <li>Every link and tab works, including the footer links to each tab.</li>
+      <li>Skeletons, the empty state and the error state all appear when they should.</li>
+      <li>The search is debounced, and the console proves it.</li>
+      <li>Sorting by price and the product details modal both work.</li>
+      <li>The cart survives a page reload.</li>
+      <li>There are no errors in the console.</li>
+      <li>The <code>README</code> has a network tab screenshot.</li>
+    </ul>
+    <p><strong>Deadline:</strong> [add the date]</p>
+  </article>
+
+  <!-- ================= ARABIC ================= -->
+  <article class="sheet" id="briefAr" lang="ar" dir="rtl" hidden>
+    <h1>التكليف 1: موقع لشركة برمجيات</h1>
+    <p class="lead">طبّق كل ما تعلّمته في HTML وCSS وJavaScript وGitHub، ببناء موقع صغير من ثلاث صفحات لشركة برمجيات.</p>
+    <div class="meta" data-nocopy><span class="pill">3 صفحات</span><span class="pill">HTML وCSS وJavaScript فقط</span><span class="pill">التسليم برابط GitHub repository</span></div>
+
+    <h2>قبل أن تبدأ</h2>
+    <ul>
+      <li>أنشئ <strong>repository جديدًا وعامًّا (public)</strong> على GitHub لهذا المشروع.</li>
+      <li>اشتغل بـ <code>git clone</code> و<code>git commit</code> و<code>git push</code>، ولا تنزّل مشروعك كملف ZIP أبدًا.</li>
+      <li>اعمل commit أثناء العمل: commits صغيرة برسائل واضحة (مثل <code>Add debounced search</code>)، وليس commit واحدًا كبيرًا في النهاية.</li>
+      <li><strong>التسليم:</strong> الصق رابط الـ repository العام، وأضف بعض الصور (screenshots) لصفحاتك في ملف <code>README</code>.</li>
+    </ul>
+
+    <h2>الصفحات الثلاث</h2>
+    <div class="tblw"><table>
+      <thead><tr><th>الصفحة</th><th>الملف</th><th>الغرض</th></tr></thead>
+      <tbody>
+        <tr><td>Landing page</td><td><code>index.html</code></td><td>تسويق خدمات الشركة البرمجية</td></tr>
+        <tr><td>E-Store</td><td><code>store.html</code></td><td>متجر يعمل فعليًّا، ومبني على API حقيقي</td></tr>
+        <tr><td>Legal</td><td><code>legal.html</code></td><td>Privacy Policy وTerms and Conditions في تبويبين (tabs)</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>مشترك بين الصفحات الثلاث</h2>
+    <h3>footer متطابق</h3>
+    <ul>
+      <li>الـ footer <strong>هو نفسه تمامًا في الملفات الثلاثة</strong>: نفس الـ HTML، ونفس الروابط، ونفس الشكل.</li>
+      <li>يحتوي على روابط إلى: Home (<code>index.html</code>)، وStore (<code>store.html</code>)، وPrivacy Policy (<code>legal.html#privacy</code>)، وTerms and Conditions (<code>legal.html#terms</code>).</li>
+      <li>ضع الـ styles الخاصة به في الملف المشترك <code>css/styles.css</code>.</li>
+    </ul>
+    <h3>Light وdark themes</h3>
+    <ul>
+      <li>كل صفحة تدعم light theme وdark theme.</li>
+      <li>افتراضيًّا اتبع إعداد نظام الزائر (<code>prefers-color-scheme</code>)، مع زر toggle يغيّره، ويُحفظ الاختيار في <code>localStorage</code>.</li>
+      <li>عرّف الألوان كـ CSS variables (custom properties)، حتى يغيّر تبديلُ الـ theme قيمَها فقط.</li>
+    </ul>
+    <h3>Responsive</h3>
+    <ul>
+      <li>الصفحات الثلاث responsive بالكامل: افحصها على عرض الهاتف (375px) والتابلت (768px) وسطح المكتب (1280px).</li>
+    </ul>
+
+    <h2>ربط الصفحات والملفات <span class="tag">اقرأ هذا أولًا</span></h2>
+    <p>صفحاتك ترتبط ببعضها عبر <code>&lt;a href="..."&gt;</code>، وبملفات CSS وJavaScript والصور عبر <code>href</code> و<code>src</code>. كل هذه المسارات (paths) يجب أن تكون <strong>relative</strong>: تُكتب انطلاقًا من مكان الملف الحالي، لا من مجلدات جهازك.</p>
+    <h3>هيكل مقترح للمشروع</h3>
+<pre><code>company-website/
+├── index.html
+├── store.html
+├── legal.html
+├── css/
+│   └── styles.css
+├── js/
+│   ├── landing.js
+│   ├── store.js
+│   └── legal.js
+└── images/
+    └── hero.webp</code></pre>
+    <div class="do">
+      <div class="lbl good">✓ افعل: مسارات relative</div>
+<pre><code>&lt;a href="store.html"&gt;Visit the store&lt;/a&gt;
+&lt;a href="legal.html#terms"&gt;Terms and Conditions&lt;/a&gt;
+&lt;link rel="stylesheet" href="css/styles.css"&gt;
+&lt;script src="js/store.js" defer&gt;&lt;/script&gt;
+&lt;img src="images/hero.webp" alt="Our team at work"&gt;</code></pre>
+    </div>
+    <div class="dont">
+      <div class="lbl bad">✗ لا تفعل: مسارات كاملة من جهازك</div>
+<pre><code>&lt;a href="C:\Users\YourName\Desktop\company-website\store.html"&gt;
+&lt;a href="/Users/yourname/Desktop/company-website/store.html"&gt;
+&lt;a href="file:///C:/Users/YourName/Desktop/company-website/store.html"&gt;</code></pre>
+    </div>
+    <ul>
+      <li><strong>لماذا:</strong> المسار الكامل يشير إلى مجلد موجود على جهازك فقط. عندما يحمّل المدرّب الـ repository على جهازه لن يجد هذا المجلد، فتتعطّل كل الروابط.</li>
+      <li><strong>لا تبدأ المسار بـ <code>/</code>.</strong> عند فتح الصفحة من مجلد، فإن <code>/store.html</code> يشير إلى أعلى القرص كله، لا إلى مشروعك.</li>
+      <li><strong>للصعود مجلدًا للأعلى:</strong> استخدم <code>../</code>. مثلًا، ملف داخل <code>pages/</code> يرتبط بالصفحة الرئيسية عبر <code>href="../index.html"</code>.</li>
+      <li><strong>حالة الأحرف قد تهمّ.</strong> Windows وMac يعتبران غالبًا <code>Store.html</code> و<code>store.html</code> ملفًّا واحدًا، لكن أنظمة أخرى لا تعتبرهما كذلك، فيعمل الرابط عندك ويتعطّل عند غيرك. استخدم أسماء ملفات بأحرف صغيرة (lowercase)، مع شرطات (hyphens) وبدون مسافات، مثل <code>hero-image.webp</code>.</li>    </ul>
+
+    <h2><span class="tag">الصفحة 1</span> Landing page (<code>index.html</code>)</h2>
+    <h3>الهيكل والتسلسل (hierarchy)</h3>
+    <ul>
+      <li>استخدم العناصر الدلالية (semantic elements): <code>&lt;header&gt;</code> و<code>&lt;nav&gt;</code> و<code>&lt;main&gt;</code> و<code>&lt;section&gt;</code> و<code>&lt;footer&gt;</code>.</li>
+      <li>عنصر <code>&lt;h1&gt;</code> واحد للصفحة، و<code>&lt;h2&gt;</code> لكل section، و<code>&lt;h3&gt;</code> لعناوين الـ cards.</li>
+      <li>أقسام مقترحة: Hero وServices وProjects وContact وFooter.</li>
+    </ul>
+    <h3>Headroom header</h3>
+    <ul>
+      <li>يختفي الـ header عندما ينزل المستخدم بالـ scroll، ويعود عندما يصعد.</li>
+      <li>في أعلى الصفحة يكون ظاهرًا دائمًا.</li>
+    </ul>
+    <h3>Scroll animations</h3>
+    <ul>
+      <li>أول مرة يظهر فيها كل section على الشاشة، يدخل بـ animation. استخدم <code>IntersectionObserver</code>.</li>
+      <li>كل animation يعمل <strong>مرة واحدة فقط</strong>، لا في كل مرة يدخل فيها الـ section إلى الشاشة.</li>
+      <li>إذا طلب نظام الزائر تقليل الحركة (<code>prefers-reduced-motion</code>)، اعرض المحتوى بدون animation.</li>
+    </ul>
+    <h3>Cards</h3>
+    <ul>
+      <li>الـ hover على الـ card يعطي ردّة فعل واضحة: مثل ارتفاع خفيف (lift) وظل (shadow) وtransition ناعم.</li>
+      <li>مستخدمو لوحة المفاتيح يرون نفس ردّة الفعل عند الـ focus (<code>:focus-visible</code>).</li>
+    </ul>
+    <h3>Projects (3 cards)</h3>
+    <ol>
+      <li><strong>E-Store:</strong> متاح، والضغط عليه يفتح <code>store.html</code>.</li>
+      <li><strong>Project 2</strong> و<strong>Project 3:</strong> غير متاحين.
+        <ul>
+          <li>يبدوان معطّلين (ألوان باهتة وbadge ظاهر بعبارة <strong>"Coming soon"</strong>)، ولا يمكن الضغط عليهما.</li>
+          <li>يظهر tooltip بعبارة <strong>"Unavailable"</strong> عند الـ hover، وعند الـ focus بلوحة المفاتيح، وعند اللمس (tap)، لأن الهواتف لا تملك hover.</li>
+          <li>ضع عليهما <code>aria-disabled="true"</code>.</li>
+        </ul>
+      </li>
+    </ol>
+    <h3>من اليمين لليسار (RTL)</h3>
+    <ul>
+      <li>تعمل الـ landing page بالإنجليزية (من اليسار لليمين LTR) وبالعربية (من اليمين لليسار RTL).</li>
+      <li>زر يبدّل اللغة بتغيير <code>dir</code> و<code>lang</code> على عنصر <code>&lt;html&gt;</code> (مثل <code>dir="rtl" lang="ar"</code>)، ويُحفظ الاختيار في <code>localStorage</code>.</li>
+      <li>استخدم CSS logical properties (<code>margin-inline-start</code> و<code>padding-inline</code> و<code>inset-inline-start</code> و<code>text-align: start</code>)، حتى ينعكس التصميم كله دون stylesheet ثانٍ.</li>
+      <li>الأيقونات التي تشير إلى اتجاه، كالأسهم، تنقلب في وضع RTL.</li>
+    </ul>
+
+    <h2><span class="tag">الصفحة 2</span> E-Store (<code>store.html</code>)</h2>
+    <h3>الـ API: <a href="https://fakestoreapi.com/docs" target="_blank" rel="noopener">Fake Store API</a></h3>
+    <p>استخدم فقط <strong>products</strong> و<strong>categories</strong> و<strong>cart</strong>.</p>
+    <ul>
+      <li><code>GET https://fakestoreapi.com/products</code> يُرجع كل المنتجات.</li>
+      <li><code>GET https://fakestoreapi.com/products/categories</code> يُرجع كل الـ categories.</li>
+    </ul>
+    <blockquote>
+      <p><strong>مهم: اقرأ هذا قبل أن تبدأ.</strong></p>
+      <ul>
+        <li>الـ API فيه <strong>20 منتجًا فقط</strong>، و<strong>لا يدعم search ولا pagination</strong>. اجلب المنتجات <strong>مرة واحدة</strong>، ثم نفّذ الـ search والـ filters والـ sorting والـ pagination <strong>داخل المتصفح</strong>، على الـ array الذي جلبته.</li>
+        <li>الـ API <strong>لا يحفظ الـ carts</strong>: أي cart ترسله سيختفي إذا طلبته مرة أخرى. احفظ الـ cart في الـ state الخاص بك في JavaScript، وفي <code>localStorage</code>، حتى يبقى بعد إعادة تحميل الصفحة.</li>
+      </ul>
+    </blockquote>
+    <h3>Loading وempty وerror states</h3>
+    <ul>
+      <li><strong>Skeletons:</strong> أثناء تحميل المنتجات، اعرض skeleton cards بنفس شكل الـ cards الحقيقية، وskeleton لـ filter الـ categories.</li>
+      <li><strong>Loading feedback:</strong> الأزرار التي تبدأ عملية، مثل "Add to cart"، تُظهر أن شيئًا ما يحدث.</li>
+      <li><strong>Empty state:</strong> إن لم يطابق أي منتج، اعرض رسالة واضحة مثل <em>No products match "xyz"</em>، مع طريقة لمسح الـ filters.</li>
+      <li><strong>Error state:</strong> إن فشل الطلب، اعرض <em>Could not load products</em> مع زر <strong>Try again</strong>.</li>
+    </ul>
+    <h3>Search (debounced)</h3>
+    <ul>
+      <li>ابحث في عناوين المنتجات أثناء الكتابة.</li>
+      <li>اعمل debounce بمدة 300ms، حتى يعمل الـ search مرة واحدة بعد توقّف المستخدم عن الكتابة، لا مع كل زر.</li>
+      <li>سجّل كل تشغيل في الـ console، مثل <code>[search] running for "shirt"</code>، لتُثبت أن الـ debounce يعمل.</li>
+    </ul>
+    <h3>Filters</h3>
+    <ul>
+      <li>filter للـ category، مبني من الـ categories التي يُرجعها الـ API.</li>
+      <li>الـ search والـ category filter يعملان معًا.</li>
+    </ul>
+    <h3>Sort by price</h3>
+    <ul>
+      <li>أداة sort فيها خياران: السعر من الأقل إلى الأعلى، ومن الأعلى إلى الأقل.</li>
+      <li>الـ sort يعمل مع الـ search والـ category filter معًا.</li>
+    </ul>
+    <h3>Pagination</h3>
+    <ul>
+      <li>8 منتجات في كل صفحة، مع أزرار Previous وNext وأرقام الصفحات.</li>
+      <li>زر Previous معطّل في الصفحة الأولى، وNext معطّل في الصفحة الأخيرة.</li>
+      <li>أظهر للمستخدم أين هو، مثل <em>Showing 9–16 of 20</em>.</li>
+      <li>تغيير الـ search أو الـ filter أو الـ sort يعيد المستخدم إلى الصفحة 1.</li>
+      <li>الترتيب مهم: <strong>filter، ثم search، ثم sort، ثم paginate</strong>.</li>
+    </ul>
+    <h3>Grid وlist views</h3>
+    <ul>
+      <li>زر toggle يبدّل عرض المنتجات بين grid view وlist view.</li>
+      <li>التبديل يتم بتغيير <strong>class واحد على الـ container</strong>، والـ CSS يتكفّل بالباقي.</li>
+      <li>الـ toggle يُظهر العرض الفعّال (<code>aria-pressed</code>)، ويُحفظ الاختيار في <code>localStorage</code>.</li>
+      <li>كن مستعدًا لشرح طريقة عمل التبديل.</li>
+    </ul>
+    <h3>تفاصيل المنتج (Product details)</h3>
+    <ul>
+      <li>الضغط على منتج يفتح تفاصيله في modal: الصورة، والعنوان، والسعر، والـ category، والوصف، وزر "Add to cart".</li>
+      <li>يتّبع نفس قواعد الـ modal الخاصة بالـ cart أدناه.</li>
+    </ul>
+    <h3>Cart</h3>
+    <ul>
+      <li>إضافة منتج تعطي ردّة فعل واضحة ولطيفة: مثلًا يؤكّد الزر الإضافة، ويتحرّك عدّاد الـ cart في الـ header بـ animation.</li>
+      <li>داخل الـ cart يستطيع المستخدم زيادة الكمية وإنقاصها، وحذف المنتجات، ورؤية المجموع.</li>
+      <li><strong>الـ cart يفتح في modal.</strong> استخدم <code>&lt;dialog&gt;</code> مع <code>showModal()</code>:
+        <ul>
+          <li>الخلفية تصبح رمادية، والصفحة خلفها لا تتحرّك بالـ scroll.</li>
+          <li>يُغلق بزر Esc، أو بزر إغلاق، أو بالضغط على الخلفية.</li>
+          <li>عند الإغلاق يعود الـ focus إلى الزر الذي فتحه.</li>
+        </ul>
+      </li>
+    </ul>
+    <h3>Footer</h3>
+    <ul>
+      <li>يستخدم الـ footer المشترك (انظر: <em>مشترك بين الصفحات الثلاث</em>).</li>
+    </ul>
+    <h3>الأمان (Safety)</h3>
+    <ul>
+      <li>اعرض نصوص المنتجات في الصفحة باستخدام <code>textContent</code> أو <code>createElement</code>، ولا تُدخل نص الـ API كـ HTML خام أبدًا.</li>
+    </ul>
+    <h3>Developer tools</h3>
+    <ul>
+      <li><strong>Network tab:</strong> تأكّد أن طلبَي الـ products والـ categories يتمّ كلٌّ منهما مرة واحدة ويُرجع <code>200</code>، وأضف screenshot في الـ <code>README</code>.</li>
+      <li><strong>Console:</strong> سجّل اللحظات المهمة بـ prefix واضح، مثل <code>[cart] added product 5</code> أو <code>[filter] category = electronics</code>. ويجب <strong>ألا يكون هناك أي errors</strong> في الـ console عند التسليم.</li>
+    </ul>
+
+    <h2><span class="tag">الصفحة 3</span> Legal (<code>legal.html</code>)</h2>
+    <ul>
+      <li>تبويبان (tabs): <strong>Privacy Policy</strong> و<strong>Terms and Conditions</strong>.</li>
+      <li>العنوان (URL) يحدّد أي tab يُفتح: <code>legal.html#privacy</code> يفتح Privacy Policy، و<code>legal.html#terms</code> يفتح Terms and Conditions، ويجب أن تفتح روابط الـ footer الـ tab الصحيح.</li>
+      <li>الـ tabs تعمل بلوحة المفاتيح وبالـ mouse.</li>
+      <li><strong>من اليمين لليسار (RTL):</strong> الصفحة تعمل بالإنجليزية (LTR) وبالعربية (RTL) بنفس طريقة الـ landing page، والـ tabs ومحتواها ينعكسان بشكل صحيح.</li>
+      <li>النص المؤقّت (placeholder) مقبول، لكن استخدم عناوين وأقسامًا واقعية، بالعربية والإنجليزية.</li>
+    </ul>
+
+    <h2>خارج نطاق التكليف: لا تبنِ هذه</h2>
+    <ul>
+      <li>Checkout أو الدفع (payment).</li>
+      <li>Login أو sign-up أو حسابات المستخدمين.</li>
+      <li>backend أو database خاصة بك.</li>
+      <li>Frameworks مثل React أو Vue. استخدم HTML وCSS وJavaScript فقط.</li>
+    </ul>
+
+    <h2>قبل التسليم</h2>
+    <ul class="check">
+      <li>الـ repository عام (public)، فيه commits واضحة، وملف <code>README</code> فيه screenshots.</li>
+      <li>كل الروابط والـ stylesheets والـ scripts والصور تستخدم relative paths: لا <code>C:\</code> ولا <code>/Users/</code> ولا <code>file:///</code>، ولا مسار يبدأ بـ <code>/</code>.</li>      <li>الـ footer متطابق تمامًا في الملفات الثلاثة.</li>
+      <li>الـ light والـ dark themes يعملان في الصفحات الثلاث، ويُحفظ الاختيار.</li>
+      <li>الـ RTL يعمل في الـ landing page وفي صفحة legal.</li>
+      <li>الصفحات الثلاث تعمل على 375px و768px و1280px.</li>
+      <li>كل الروابط والـ tabs تعمل، بما فيها روابط الـ footer لكل tab.</li>
+      <li>الـ skeletons والـ empty state والـ error state تظهر في وقتها.</li>
+      <li>الـ search فيه debounce، والـ console يُثبت ذلك.</li>
+      <li>الـ sort by price والـ product details modal يعملان.</li>
+      <li>الـ cart يبقى بعد إعادة تحميل الصفحة.</li>
+      <li>لا توجد errors في الـ console.</li>
+      <li>الـ <code>README</code> فيه screenshot للـ Network tab.</li>
+    </ul>
+    <p><strong>الموعد النهائي:</strong> [أضف التاريخ]</p>
+  </article>
+</main>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var en=$('briefEn'), ar=$('briefAr'), vEn=$('viewEn'), vAr=$('viewAr'), status=$('copyStatus'), fb=$('fallback'), fbText=$('fallbackText');
+  function view(lang){
+    var isAr=lang==='ar'; en.hidden=isAr; ar.hidden=!isAr;
+    vEn.setAttribute('aria-pressed',String(!isAr)); vAr.setAttribute('aria-pressed',String(isAr));
+    try{history.replaceState(null,'',isAr?'#ar':'#en');}catch(e){}
+  }
+  vEn.addEventListener('click',function(){view('en');}); vAr.addEventListener('click',function(){view('ar');});
+  view(location.hash==='#ar'?'ar':'en');
+
+  /* turn an article into clean Markdown-style text */
+  var clean=function(s){return s.replace(/\s+/g,' ');};
+  function inline(node){
+    var out='';
+    node.childNodes.forEach(function(n){
+      if(n.nodeType===3){out+=clean(n.textContent);return;}
+      if(n.nodeType!==1||n.hasAttribute('data-nocopy'))return;
+      var tag=n.tagName;
+      if(tag==='UL'||tag==='OL')return;
+      if(tag==='CODE'){out+='`'+n.textContent+'`';return;}
+      if(tag==='STRONG'||tag==='B'){out+='**'+inline(n).trim()+'**';return;}
+      if(tag==='EM'||tag==='I'){out+='*'+inline(n).trim()+'*';return;}
+      if(tag==='A'){var h=n.getAttribute('href')||'';out+=inline(n)+(/^https?:/.test(h)?' ('+h+')':'');return;}
+      if(tag==='SPAN'&&n.classList.contains('tag')){out+=inline(n).trim()+': ';return;}
+      out+=inline(n);
+    });
+    return out;
+  }
+  function list(el,depth,lines){
+    var i=0, ordered=el.tagName==='OL', checks=el.classList.contains('check');
+    Array.prototype.forEach.call(el.children,function(li){
+      if(li.tagName!=='LI')return; i++;
+      var mark=checks?'- [ ] ':ordered?(i+'. '):'- ';
+      lines.push('  '.repeat(depth)+mark+inline(li).trim());
+      Array.prototype.forEach.call(li.children,function(c){if(c.tagName==='UL'||c.tagName==='OL')list(c,depth+1,lines);});
+    });
+  }
+  function blocks(el,out){
+    Array.prototype.forEach.call(el.children,function(n){
+      if(n.hasAttribute('data-nocopy'))return;
+      var tag=n.tagName, lines;
+      if(tag==='H1')out.push('# '+inline(n).trim());
+      else if(tag==='H2')out.push('## '+inline(n).trim());
+      else if(tag==='H3')out.push('### '+inline(n).trim());
+      else if(tag==='P')out.push(inline(n).trim());
+      else if(tag==='UL'||tag==='OL'){lines=[];list(n,0,lines);out.push(lines.join('\n'));}
+      else if(tag==='PRE')out.push('```\n'+n.textContent.replace(/\n+$/,'')+'\n```');
+      else if(tag==='BLOCKQUOTE'){var inner=[];blocks(n,inner);out.push(inner.join('\n\n').split('\n').map(function(l){return '> '+l;}).join('\n'));}
+      else if(tag==='TABLE'){
+        var rows=Array.prototype.map.call(n.querySelectorAll('tr'),function(tr){return '| '+Array.prototype.map.call(tr.children,function(c){return inline(c).trim();}).join(' | ')+' |';});
+        if(rows.length){var cols=n.querySelector('tr').children.length;rows.splice(1,0,'|'+Array(cols).fill(' --- ').join('|')+'|');}
+        out.push(rows.join('\n'));
+      }
+      else if(n.classList.contains('lbl'))out.push(inline(n).trim());
+      else blocks(n,out);
+    });
+  }
+  function textOf(article){var out=[];blocks(article,out);return out.filter(Boolean).join('\n\n')+'\n';}
+
+  function wire(btn){
+    var span=btn.querySelector('span'), timer;
+    btn.addEventListener('click',function(){
+      var text=textOf($(btn.dataset.src));
+      var ok=function(){
+        fb.hidden=true; clearTimeout(timer); btn.classList.add('done'); span.textContent=btn.dataset.ok;
+        status.textContent=btn.lang==='ar'?'تم نسخ النص العربي كاملًا.':'The whole English brief is copied.';
+        timer=setTimeout(function(){btn.classList.remove('done');span.textContent=btn.dataset.idle;status.textContent='';},2200);
+      };
+      var fail=function(){fbText.value=text; fbText.dir=btn.lang==='ar'?'rtl':'ltr'; fb.hidden=false; fbText.focus(); fbText.select(); status.textContent='Copying was blocked. The text is selected; press Command or Control plus C.';};
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(ok,fail);} else fail();
+    });
+  }
+  wire($('copyEn')); wire($('copyAr'));
+})();
+</script>
+
+</html>

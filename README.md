@@ -4,6 +4,10 @@
 
 A small three-page website for a software company. The landing page markets our services and projects, the store is a working shop built on the public [Fake Store API](https://fakestoreapi.com), and the legal page holds our Privacy Policy and Terms and Conditions. It is written in plain HTML, CSS and JavaScript, with no framework and no build step.
 
+## The assignment
+
+The full requirements are in [`docs/company-website-assignment-brief.html`](docs/company-website-assignment-brief.html) (English and Arabic). Download it and open it in a browser to read it.
+
 ## The pages
 
 | Page         | File         | What it does |
@@ -32,7 +36,8 @@ A small three-page website for a software company. The landing page markets our 
 │   ├── store.js
 │   └── legal.js
 ├── images/           hero layers (WebP) and the favicon (SVG)
-└── evidence/         screenshots used in this README
+├── evidence/         screenshots used in this README
+└── docs/             the assignment brief
 ```
 
 ## Features
