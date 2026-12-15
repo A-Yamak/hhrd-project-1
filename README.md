@@ -100,6 +100,15 @@ Every value goes onto the page with `textContent` or as a property (`src`, `alt`
 4. The order matters: filter, then search, then sort, then paginate. Every change sends the user back to page 1.
 5. I asked AI **why** my error state never showed for a wrong URL. The answer: `fetch` doesn't throw on a 404, and you have to check `response.ok` yourself. That is why `fetchJson()` throws ``new Error(`HTTP ${response.status}`)``.
 
+## Images and credits
+
+| File | Where it comes from |
+|---|---|
+| `images/hero.webp` and the five hero layers (`hero-shapes`, `hero-dashboard`, `hero-editor`, `hero-cursor`, `hero-phone`) | Original artwork made for this project. They were drawn with a short Python script (the Pillow library) as separate transparent layers, so CSS can float each one on its own. No stock photos and no AI image generator. |
+| `images/favicon.svg` | Written by hand: a blue rounded square with a white `< >` code sign. |
+| Product pictures in the store | Loaded live from the [Fake Store API](https://fakestoreapi.com); they are not stored in this repository. |
+| `evidence/*.png` | Screenshots of these pages, taken in Chrome. |
+
 ## Screenshots
 
 **Network tab:** open DevTools → Network and reload the store: the products and the categories requests are each made once and return 200.
